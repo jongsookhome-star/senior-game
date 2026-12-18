@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시니어 게임동산 | AI 홍쌤 디지털 세상</title>
+<style>
+:root{--ink:#503922;--dark:#233b30;--green:#286e54;--cream:#fffaf1;--shadow:0 17px 48px #50392134}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#e5f7ff 0%,#fcf4e4 50%,#e9f2df 100%)}
+a{text-decoration:none;color:inherit}a:focus-visible{outline:5px solid #f3be39;outline-offset:5px}
+header{display:flex;gap:15px;justify-content:space-between;align-items:center;max-width:1580px;margin:0 auto;padding:13px 26px}
+.brand{font-weight:900;letter-spacing:-1px;color:#274934;font-size:clamp(20px,2.2vw,29px)}.brand small{display:block;font-size:13px;letter-spacing:0;color:#648071}
+.mini{background:#fff9ec;border:1px solid #f1dfbd;padding:12px 17px;border-radius:999px;font-weight:800;font-size:13px}
+main{max-width:1580px;margin:0 auto;padding:0 20px 34px}
+.scene{position:relative;border:7px solid #fff9ef;border-radius:38px;overflow:hidden;background:#eccb96;box-shadow:var(--shadow)}
+.scene .art{display:block;width:100%;height:auto;min-height:500px;object-fit:cover}
+/* Glassy menu centered over preexisting artwork labels, leaving original village characters visible */
+.menu{position:absolute;left:22.3%;right:16%;top:39%;bottom:11%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:12px;padding:14px;background:linear-gradient(140deg,#fff8eaf7,#fff2d8f1);border:3px solid #fffaf5;border-radius:28px;box-shadow:0 15px 32px #54321760;backdrop-filter:blur(14px)}
+.game{min-width:0;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border-radius:21px;border:2px solid #e9c58b;padding:clamp(8px,1.4vw,21px) clamp(5px,1vw,15px);box-shadow:inset 0 2px 0 #fff;transition:transform .18s ease,box-shadow .18s ease;}
+.game:hover{transform:translateY(-5px);box-shadow:0 13px 23px #513a2555}
+.game-1{background:linear-gradient(155deg,#e4f5f7,#f9ffff);border-color:#86bed4}.game-2{background:linear-gradient(155deg,#f7e7f2,#fff7fd);border-color:#d5a1cb}.game-3{background:linear-gradient(155deg,#e3f1db,#fafff1);border-color:#a5c58d}
+.number{display:inline-block;background:#fff;font-size:clamp(11px,1vw,14px);font-weight:900;border-radius:999px;padding:5px 9px;align-self:center;box-shadow:0 2px 8px #765d3533}
+.emoji{font-size:clamp(27px,3.3vw,51px);line-height:1}
+h2{font-size:clamp(14px,1.6vw,26px);margin:4px 0;line-height:1.27;word-break:keep-all;letter-spacing:-.7px;color:#30503c}
+.game p{font-size:clamp(10px,.93vw,14px);line-height:1.5;margin:0 0 4px;color:#5d6c5f;word-break:keep-all}
+.play{font-weight:900;font-size:clamp(13px,1.15vw,18px);padding:clamp(8px,1vw,14px) 5px;border-radius:999px;color:#fff;text-shadow:0 1px 1px #384;box-shadow:0 5px 0 #0002}
+.game-1 .play{background:#288c9a}.game-2 .play{background:#b758a0}.game-3 .play{background:#438b50}
+.below{padding:25px 6px 6px;display:grid;grid-template-columns:1.3fr 1fr;gap:17px}.note{background:#fffdf7de;border:1px solid #e9dcc2;border-radius:22px;padding:22px 25px;line-height:1.8;box-shadow:0 4px 16px #68542d0e}
+.note h3{margin:0 0 8px;font-size:19px;color:#3e6448}.note p{margin:0;font-size:15px}.credit{text-align:center;margin:24px 0 4px;font-size:13px;color:#687466}
+@media(max-width:1000px){.scene .art{min-height:650px;object-fit:cover;object-position:center}.menu{left:12%;right:12%;top:41%;bottom:8%}.game p{display:none}.below{grid-template-columns:1fr}}
+@media(max-width:650px){header{padding:13px}.mini{display:none}main{padding:0 8px 20px}.scene{border-width:4px;border-radius:20px}.scene .art{min-height:800px;object-fit:cover;object-position:center}.menu{left:6%;right:6%;top:34%;bottom:5%;display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:19px}.game{flex:1;display:grid;grid-template-columns:42px 1fr 98px;align-items:center;gap:4px;padding:8px}.game .number{display:none}.emoji{font-size:30px}h2{font-size:14px}.play{font-size:13px;padding:12px 4px}.below{padding-top:12px}.note{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.play{white-space:nowrap;min-height:48px;display:flex;align-items:center;justify-content:center}.game{min-height:150px} .number{font-size:max(13px,1vw)} @media(max-width:650px){.play{font-size:13px;white-space:nowrap}}
+</style><style id="today-style">
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:17px;padding:25px 6px 0}
+.todayCard{background:#fffdf7;border:2px solid #e9dcc2;border-radius:24px;padding:22px 24px;box-shadow:0 4px 16px #68542d14}
+.todayCard h3{margin:0 0 10px;font-size:23px;color:#2f5a3f}
+.recTitle{font-size:26px;font-weight:900;color:#3b2f1f;margin:6px 0}
+.recDesc{font-size:18px;line-height:1.7;margin:0 0 14px;color:#4b4b3c}
+.recTag{display:inline-block;font-size:16px;font-weight:900;padding:6px 14px;border-radius:999px;background:#e8f3e4;color:#2f5a3f}
+.recGo{display:inline-flex;align-items:center;min-height:56px;padding:12px 26px;border-radius:999px;background:#2f6b52;color:#fff;font-size:20px;font-weight:900;box-shadow:0 5px 0 #0002}
+.recGo:focus-visible{outline:5px solid #f3be39;outline-offset:4px}
+.stampHead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.streak{font-size:19px;font-weight:900;color:#8a4f12}
+.stampGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.stampGrid .dow{text-align:center;font-size:15px;font-weight:900;color:#6a6a55}
+.stamp{aspect-ratio:1/1;border-radius:12px;background:#f3efe4;border:1px solid #e3dac6;display:grid;place-items:center;font-size:15px;font-weight:800;color:#6d6650;position:relative}
+.stamp.on{background:#ffe9b8;border-color:#e2b04d;color:#6b3f0a}
+.stamp.on::after{content:'🌸';position:absolute;font-size:clamp(18px,2.4vw,28px)}
+.stamp.on span{opacity:.35}
+.stamp.today{outline:3px solid #2f6b52;outline-offset:1px}
+.stamp.blank{background:transparent;border:0}
+.stampNote{margin:12px 0 0;font-size:17px;line-height:1.6;color:#4b4b3c}
+@media(max-width:1000px){.today{grid-template-columns:minmax(0,1fr)}}@media(max-width:650px){.today{padding-top:14px}.todayCard{padding:16px}.stampGrid{gap:4px}.stamp{border-radius:9px;font-size:14px}}
+</style><style id="garden-a11y-style">
+#gardenA11y{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);max-width:1450px;margin:0 auto 12px;padding:8px 12px;border-radius:16px;background:#f4f8f1;border:1px solid #cfe0cc;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+#gardenA11y .ga-label{font-size:17px;font-weight:900;color:#2f4c3e;margin-right:2px}
+#gardenA11y button{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid #b9d3bf;background:#fff;color:#2f4c3e;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
+#gardenA11y button[aria-pressed="true"]{background:#2f6b52;border-color:#2f6b52;color:#fff}
+#gardenA11y button:focus-visible{outline:4px solid #e0a43a;outline-offset:2px}
+#gardenA11y .ga-sep{width:1px;height:30px;background:#cfe0cc;margin:0 6px}
+@media print{#gardenA11y{display:none!important}}
+</style></head>
+<body><header><div class="brand">🌷 시니어 게임동산<small>AI 홍쌤 디지털 세상 · 우리들의 동화마을</small></div><div class="mini">AI 윤리 & 정보 · 두뇌게임 · 컬러링게임</div></header>
+<main><div id="gardenA11y" style="margin-top:4px" role="group" aria-label="보기와 듣기 설정"><span class="ga-label">글씨 크기</span><button type="button" data-z="1">보통</button><button type="button" data-z="1.15">크게</button><button type="button" data-z="1.3">아주 크게</button><span class="ga-sep" aria-hidden="true"></span><button type="button" id="gaReplay">🔊 다시 듣기</button></div>
+<script id="garden-a11y-script">(function(){
+var KZ='garden_text_zoom',KD='garden_stamp_days';
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getZ(){try{var z=parseFloat(localStorage.getItem(KZ));return [1,1.15,1.3].indexOf(z)>=0?z:1}catch(e){return 1}}
+function applyZ(z){document.documentElement.style.zoom=z;var bs=document.querySelectorAll('#gardenA11y [data-z]');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',String(parseFloat(bs[i].getAttribute('data-z'))===z));try{window.dispatchEvent(new CustomEvent('gardenzoom',{detail:z}))}catch(e){}}
+window.gardenGetZoom=getZ;
+var bar=document.getElementById('gardenA11y');
+bar.addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=parseFloat(b.getAttribute('data-z'));try{localStorage.setItem(KZ,String(z))}catch(err){}applyZ(z)});
+applyZ(getZ());
+// replay: remember the last spoken sentence; otherwise read what is on screen
+var last='';
+if('speechSynthesis' in window){var orig=window.speechSynthesis.speak.bind(window.speechSynthesis);try{window.speechSynthesis.speak=function(u){try{if(u&&u.text&&!u.__gardenReplay)last=u.text}catch(e){}return orig(u)}}catch(e){}}
+function visibleText(){var sel=['#questionText','.question','#explain:not(.hidden)','#termName','#termDesc','#runnerTitle','#title','#subtitle','#artTitle','#notice','h1'];var out=[];for(var i=0;i<sel.length;i++){var el=document.querySelector(sel[i]);if(el&&el.offsetParent!==null&&el.textContent.trim()){out.push(el.textContent.trim());if(out.length>=2)break}}return out.join('. ')}
+document.getElementById('gaReplay').addEventListener('click',function(){if(!('speechSynthesis' in window)){alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다. 크롬이나 엣지를 사용해 주세요.');return}var t=last||visibleText();if(!t)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.__gardenReplay=true;u.lang='ko-KR';u.rate=.85;var v=window.speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ko')===0});if(v.length)u.voice=v[0];window.speechSynthesis.speak(u)});
+// attendance stamp: opening a game counts as today's visit
+if(document.documentElement.getAttribute('data-garden-game')){try{var d=JSON.parse(localStorage.getItem(KD)||'[]');if(!Array.isArray(d))d=[];var t=today();if(d.indexOf(t)<0){d.push(t);d=d.slice(-400);localStorage.setItem(KD,JSON.stringify(d))}}catch(e){}}
+})();</script><section class="scene" aria-label="시니어 게임동산 3D 동화마을">
+<img class="art" src="village.png" alt="꽃과 작은 성, 홍쌤과 동물 친구들이 있는 시니어 게임동산 동화마을">
+<nav class="menu" aria-label="세 가지 게임 선택">
+<a class="game game-1" href="games/01_ai_ethics.html" aria-label="1번 AI 윤리 및 정보게임 열기"><span class="number">01 · AI 윤리·정보</span><span class="emoji" aria-hidden="true">🛡️</span><h2>AI 윤리 &amp; 정보게임</h2><p>AI 윤리·에티켓, AI 용어, 스마트폰·엑셀 용어를 배워요.</p><span class="play">게임 시작하기 ›</span></a>
+<a class="game game-2" href="games/02_senior_brain.html" aria-label="2번 시니어 두뇌게임 열기"><span class="number">02 · 두뇌게임</span><span class="emoji" aria-hidden="true">🧠</span><h2>시니어 두뇌게임</h2><p>기억력과 집중력을 키우는 두뇌 탐험 마을!</p><span class="play">게임 시작하기 ›</span></a>
+<a class="game game-3" href="games/03_character_village.html" aria-label="3번 컬러링 게임 열기"><span class="number">03 · 컬러링</span><span class="emoji" aria-hidden="true">🎨</span><h2>컬러링 게임</h2><p>그리기와 색칠하기 250장, 동물 친구들의 동화숲 50장과 캐릭터 컬러링을 즐겨요.</p><span class="play">게임 시작하기 ›</span></a>
+</nav></section>
+<section class="today" aria-label="오늘의 놀이"><div class="todayCard"><h3>🌟 오늘의 추천 게임</h3><span class="recTag" id="recTag"></span><div class="recTitle" id="recTitle"></div><p class="recDesc" id="recDesc"></p><a class="recGo" id="recGo" href="#">지금 시작하기 ›</a></div><div class="todayCard"><div class="stampHead"><h3>📅 <span id="stampMonth"></span> 출석 도장판</h3><span class="streak" id="streak"></span></div><div class="stampGrid" id="stampGrid"></div><p class="stampNote" id="stampNote"></p></div></section>
+<script id="today-script">(function(){
+const REC=[
+{tag:'🧠 두뇌게임',title:'기억의 숲 · 카드 짝맞추기',desc:'다람쥐 모모와 같은 그림 6쌍을 찾아요. 천천히 해도 괜찮아요.',href:'games/02_senior_brain.html'},
+{tag:'🛡️ AI 윤리',title:'디지털 에티켓 숲 한 단계',desc:'고슴도치 초롱과 용어 5개를 읽고 퀴즈 5문제를 풀어요.',href:'games/01_ai_ethics.html'},
+{tag:'🎨 컬러링',title:'만다라 정원 한 장 색칠하기',desc:'오른쪽 "이 그림에 쓰인 색"에서 색을 골라 칸을 채워 보세요.',href:'games/03_character_village.html'},
+{tag:'🧠 두뇌게임',title:'행복 시장 · 예산 장보기',desc:'만 원 안에서 물건 3개를 골라 보며 계산을 연습해요.',href:'games/02_senior_brain.html'},
+{tag:'🛡️ AI 윤리',title:'스마트폰 안전 골목',desc:'사슴 별이와 스미싱·개인정보 지키는 용어를 배워요.',href:'games/01_ai_ethics.html'},
+{tag:'🎨 컬러링',title:'캐릭터 컬러링 · 홍쌤 그리기',desc:'따라 그리기 힌트를 켜고 큰 선을 따라 칠해 보세요.',href:'games/04_character_coloring.html'},
+{tag:'🧠 두뇌게임',title:'언어 도서관 · 속담 완성',desc:'올빼미 박사와 우리 속담의 빈칸을 채워요.',href:'games/02_senior_brain.html'},
+{tag:'🛡️ AI 윤리',title:'AI 첫걸음 마을',desc:'다람쥐 모모와 "인공지능"이 무엇인지 쉬운 말로 배워요.',href:'games/01_ai_ethics.html'},
+{tag:'🎨 컬러링',title:'동화숲 그림 한 장',desc:'동물 친구들이 사는 동화숲 그림을 골라 색칠해요.',href:'games/03_character_village.html'},
+{tag:'🧠 두뇌게임',title:'집중력 꽃밭 · 튤립 찾기',desc:'꽃밭에 숨은 튤립 5송이를 찾아보세요.',href:'games/02_senior_brain.html'},
+{tag:'🛡️ AI 윤리',title:'엑셀 기초 마을',desc:'곰 건강이와 셀, 행, 열 같은 기본 용어를 배워요.',href:'games/01_ai_ethics.html'},
+{tag:'🧠 두뇌게임',title:'정보 탐정소 · 수상한 문자',desc:'여우 폭스와 가짜 링크를 가려내는 연습을 해요.',href:'games/02_senior_brain.html'}];
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const now=new Date(),dayNo=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/864e5);
+const r=REC[dayNo%REC.length];document.getElementById('recTag').textContent=r.tag;document.getElementById('recTitle').textContent=r.title;document.getElementById('recDesc').textContent=r.desc;document.getElementById('recGo').href=r.href;
+let days=[];try{days=JSON.parse(localStorage.getItem('garden_stamp_days')||'[]');if(!Array.isArray(days))days=[]}catch(e){}
+const set=new Set(days);let streak=0;const c=new Date(now);if(!set.has(key(c)))c.setDate(c.getDate()-1);while(set.has(key(c))){streak++;c.setDate(c.getDate()-1)}
+document.getElementById('stampMonth').textContent=(now.getMonth()+1)+'월';
+document.getElementById('streak').textContent=streak?'🔥 '+streak+'일 연속 참여 중':'';
+const g=document.getElementById('stampGrid');'일월화수목금토'.split('').forEach(d=>{const e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e)});
+const first=new Date(now.getFullYear(),now.getMonth(),1),last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();let month=0;
+for(let i=0;i<first.getDay();i++){const e=document.createElement('div');e.className='stamp blank';g.appendChild(e)}
+for(let d=1;d<=last;d++){const k=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(d),on=set.has(k);if(on)month++;const e=document.createElement('div');e.className='stamp'+(on?' on':'')+(d===now.getDate()?' today':'');e.setAttribute('aria-label',d+'일'+(on?' 참여':''));const sp=document.createElement('span');sp.textContent=d;e.appendChild(sp);g.appendChild(e)}
+document.getElementById('stampNote').textContent=(set.has(key(now))?'오늘 도장을 받았어요! ':'게임을 하나 열면 오늘 도장이 찍혀요. ')+'이번 달 '+month+'일 참여했어요. (이 컴퓨터의 이 브라우저에만 기록됩니다.)';
+})();</script><section class="below"><div class="note"><h3>🌼 세 가지 게임 이용 방법</h3><p>원하는 프로그램의 <strong>게임 시작하기</strong>를 누르면 해당 게임 화면으로 이동합니다. 게임 화면 맨 위의 <strong>🏡 게임동산 홈으로</strong>를 누르면 이 화면으로 돌아옵니다.</p></div><div class="note"><h3>📒 현재 판의 저장 방식</h3><p>별도 서버나 비밀번호 없이 실행하는 오프라인 HTML입니다. 기존 게임에 포함된 브라우저 저장 기능은 브라우저 환경에 따라 작동하며, 온라인 회원별 통합 성적표는 제공하지 않습니다.</p></div></section>
+<div class="credit">ⓒ AI 홍쌤 디지털 세상 · 시니어 게임동산</div></main></body></html>
